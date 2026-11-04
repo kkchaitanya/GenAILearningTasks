@@ -1,0 +1,23 @@
+[
+  {
+    "document_id": "DOC_rba_guides_0000001",
+    "kind": "rba_guides",
+    "title": "Risk based approach teaching guide",
+    "transaction_id": null,
+    "legacy_case_id": null,
+    "split": "train",
+    "published_at": "2024-11-30T18:30:00.000+00:00",
+    "content": "# Risk based approach teaching guide\n\nSYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output.\n\nRisk assessment combines amount, account tenure, observed device and city changes, failed outcomes and velocity. Inherent contextual risk is distinct from residual risk after a documented verification control. Record likelihood, impact, evidence confidence, mitigating controls and the reason for escalation. This data factory does not conduct KYC, AML screening or a legal RBA assessment. Use the known fraud targets only after prediction when assessing model quality. The fraud score simulator is uncalibrated and cannot establish production cutoffs.\n",
+    "content_sha256": "7786548c5291c921b9419c4ce75d979d26e431614c383e6327d2d5dec4169178",
+    "template_family": "Risk based approach teaching guide",
+    "cpt_eligible": true,
+    "review_status": "synthetic_candidate_not_human_reviewed",
+    "metadata": {
+      "provenance": "deterministic_synthetic_template",
+      "official_document": false,
+      "human_reviewed": false,
+      "template_family": "Risk based approach teaching guide"
+    },
+    "is_synthetic": true
+  }
+]

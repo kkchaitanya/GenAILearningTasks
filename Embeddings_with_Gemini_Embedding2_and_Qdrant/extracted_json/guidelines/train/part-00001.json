@@ -1,0 +1,86 @@
+[
+  {
+    "document_id": "DOC_guidelines_0000001",
+    "kind": "guidelines",
+    "title": "Investigator evidence and case writing guide",
+    "transaction_id": null,
+    "legacy_case_id": null,
+    "split": "train",
+    "published_at": "2024-11-30T18:30:00.000+00:00",
+    "content": "# Investigator evidence and case writing guide\n\nSYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output.\n\nWrite the authorisation facts first, unknowns second, and later findings in a separate dated section. Preserve the source transaction and document identifier. A decline is not a fraud label. A dispute is not necessarily an unauthorised payment. The synthetic verdict is known sixty days after the transaction. Human review is required to turn generated candidates into gold investigation examples.\n",
+    "content_sha256": "bb486e419c565aab8bb580d26d8b6eb00397fa1bdc90d997b10d52a1336bff5c",
+    "template_family": "Investigator evidence and case writing guide",
+    "cpt_eligible": true,
+    "review_status": "synthetic_candidate_not_human_reviewed",
+    "metadata": {
+      "provenance": "deterministic_synthetic_template",
+      "official_document": false,
+      "human_reviewed": false,
+      "template_family": "Investigator evidence and case writing guide"
+    },
+    "is_synthetic": true
+  },
+  {
+    "document_id": "DOC_guidelines_0000002",
+    "kind": "guidelines",
+    "title": "PII handling and synthetic identifier guide",
+    "transaction_id": null,
+    "legacy_case_id": null,
+    "split": "train",
+    "published_at": "2024-11-30T18:30:00.000+00:00",
+    "content": "# PII handling and synthetic identifier guide\n\nSYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output.\n\nThe generator creates no names, addresses, phones, card numbers or payment handles. C, M and D identifiers are reproducible random-looking tokens, not hashes of real people. Monetary values and cities are fictional event attributes. Review a deterministic sample of one thousand documents using identifier detectors, and separately test any real corpus with an approved recogniser and a human audit. A regex pass is not a proof that arbitrary text is PII-free.\n",
+    "content_sha256": "0fad1095e545e888b90810a8532b6553ed8f2ba1bfd986c3af976c45e2f480f7",
+    "template_family": "PII handling and synthetic identifier guide",
+    "cpt_eligible": true,
+    "review_status": "synthetic_candidate_not_human_reviewed",
+    "metadata": {
+      "provenance": "deterministic_synthetic_template",
+      "official_document": false,
+      "human_reviewed": false,
+      "template_family": "PII handling and synthetic identifier guide"
+    },
+    "is_synthetic": true
+  },
+  {
+    "document_id": "DOC_guidelines_0000003",
+    "kind": "guidelines",
+    "title": "Training splits and label availability guide",
+    "transaction_id": null,
+    "legacy_case_id": null,
+    "split": "train",
+    "published_at": "2024-11-30T18:30:00.000+00:00",
+    "content": "# Training splits and label availability guide\n\nSYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output.\n\nAuthorisations from January through October 2025 form the retrospective training split. November and December 2025 form validation. January and February 2026 are holdout. All labels are mature at the May 2026 snapshot. Retrospective splitting does not recreate a model deployed on November first: use eligible_at_next_split_start for that stricter backtest. CPT candidates also require a publication date before November first. MCC encoding uses earlier training labels already mature at the frozen month boundary.\n",
+    "content_sha256": "3b2d545d6d2bf5747682d6d71cbfbe9f19cb0440d1a4e98572efd128fb4e49bb",
+    "template_family": "Training splits and label availability guide",
+    "cpt_eligible": true,
+    "review_status": "synthetic_candidate_not_human_reviewed",
+    "metadata": {
+      "provenance": "deterministic_synthetic_template",
+      "official_document": false,
+      "human_reviewed": false,
+      "template_family": "Training splits and label availability guide"
+    },
+    "is_synthetic": true
+  },
+  {
+    "document_id": "DOC_guidelines_0000004",
+    "kind": "guidelines",
+    "title": "Supabase synthetic environment guide",
+    "transaction_id": null,
+    "legacy_case_id": null,
+    "split": "train",
+    "published_at": "2024-11-30T18:30:00.000+00:00",
+    "content": "# Supabase synthetic environment guide\n\nSYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output.\n\nLoad into a dedicated PostgreSQL schema using COPY over an encrypted direct or session-pooler connection. Dataset tables have RLS enabled and no anonymous or authenticated policy. Use private Storage buckets and service-side credentials. Keep a separate evaluation bucket for holdout artifacts. A private Supabase bucket does not implement the AWS Object Lock requirement in the production design. The hosted dataset is a teaching environment; the production architecture remains a separate client decision.\n",
+    "content_sha256": "255d3e088de14f50b9862b116f8c2647555eff90338118b42ba3bd3168d8bfed",
+    "template_family": "Supabase synthetic environment guide",
+    "cpt_eligible": true,
+    "review_status": "synthetic_candidate_not_human_reviewed",
+    "metadata": {
+      "provenance": "deterministic_synthetic_template",
+      "official_document": false,
+      "human_reviewed": false,
+      "template_family": "Supabase synthetic environment guide"
+    },
+    "is_synthetic": true
+  }
+]
