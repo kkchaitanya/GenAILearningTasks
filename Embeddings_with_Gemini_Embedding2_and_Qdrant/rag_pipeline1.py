@@ -18,7 +18,7 @@ VECTOR_DIM = 3072
 EURON_API_KEY = "euri-f6c60846e10f3ac4eaddc210338cb569a77c2111014d13a77b813a93af49ecc0"
 EURON_base_url="https://api.euron.one/api/v1/euri"
 # Path where your extracted JSON directories live
-EXTRACTED_JSON_DIR = r"C:\Users\Dell\Downloads\corpus\extracted_json"
+EXTRACTED_JSON_DIR = r"C:\Users\Dell\Downloads\Embeddings_with_Gemini_Embedding2_and_Qdrant\Embeddings_with_Gemini_Embedding2_and_Qdrant\extracted_json"
 
 # ==============================================================================
 # 1. QDRANT CLIENT INITIALIZATION & HEALTH CHECK

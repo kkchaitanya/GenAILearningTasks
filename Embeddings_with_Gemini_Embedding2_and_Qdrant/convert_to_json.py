@@ -3,8 +3,8 @@ import json
 import gzip
 
 # Paths
-INPUT_DIR = r"C:\Users\Dell\Downloads\corpus\corpus"
-OUTPUT_DIR = r"C:\Users\Dell\Downloads\corpus\extracted_json"
+INPUT_DIR = r"\corpus\corpus"
+OUTPUT_DIR = r"\corpus\extracted_json"
 
 print(f"Scanning for files in: {INPUT_DIR}\n")
 
