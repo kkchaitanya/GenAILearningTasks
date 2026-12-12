@@ -1,0 +1,4 @@
+mcp>=1.12,<2
+supabase>=2,<3
+python-dotenv>=1,<2
+uvicorn>=0.30,<1
