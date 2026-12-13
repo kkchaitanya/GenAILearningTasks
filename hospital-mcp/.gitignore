@@ -1,0 +1,12 @@
+# secrets
+.env
+terraform/terraform.tfvars
+
+# python
+.venv/
+__pycache__/
+
+# terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*

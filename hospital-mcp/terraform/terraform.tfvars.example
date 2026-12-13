@@ -1,0 +1,9 @@
+# Optional. Terraform reads SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and MCP_TOKEN from ../.env,
+# so you only need this file to change a default. Copy it to terraform.tfvars and uncomment what you need.
+
+# region        = "ap-south-1"   # Mumbai
+# instance_type = "t3.micro"
+# env_file      = "../.env"      # which .env file to deploy
+# domain_name   = ""             # empty = use <ip>.sslip.io
+# ssh_key_name  = ""             # name of an EC2 key pair, to allow SSH
+# ssh_cidr      = "0.0.0.0/0"    # better: your own IP, e.g. "203.0.113.7/32"

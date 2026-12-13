@@ -1,0 +1,60 @@
+#!/bin/bash
+# Runs once, as root, the first time the EC2 instance boots. Terraform fills in the values in this template.
+# Log on the instance: /var/log/cloud-init-output.log   (or EC2 console -> Actions -> Monitor -> Get system log)
+set -euxo pipefail
+export DEBIAN_FRONTEND=noninteractive
+
+apt-get update
+apt-get install -y python3-venv caddy
+
+# ---------- 1. The MCP server (Python, listens only on 127.0.0.1:8000) ----------
+useradd --system --home-dir /opt/hospital-mcp --shell /usr/sbin/nologin mcp || true
+mkdir -p /opt/hospital-mcp
+
+cat > /opt/hospital-mcp/server.py <<'PYEOF'
+${server_py}
+PYEOF
+
+cat > /opt/hospital-mcp/requirements.txt <<'REQEOF'
+${requirements}
+REQEOF
+
+# Everything from your local .env (Terraform reads it), with HOST/PORT set for Caddy.
+cat > /opt/hospital-mcp/.env <<'ENVEOF'
+${env_file}
+ENVEOF
+chmod 600 /opt/hospital-mcp/.env
+
+python3 -m venv /opt/hospital-mcp/.venv
+/opt/hospital-mcp/.venv/bin/pip install --no-cache-dir -r /opt/hospital-mcp/requirements.txt
+chown -R mcp:mcp /opt/hospital-mcp
+
+cat > /etc/systemd/system/hospital-mcp.service <<'UNITEOF'
+[Unit]
+Description=Hospital MCP server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=mcp
+WorkingDirectory=/opt/hospital-mcp
+ExecStart=/opt/hospital-mcp/.venv/bin/python server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+UNITEOF
+
+systemctl daemon-reload
+systemctl enable --now hospital-mcp
+
+# ---------- 2. HTTPS in front of it (Caddy gets a free Let's Encrypt certificate automatically) ----------
+cat > /etc/caddy/Caddyfile <<'CADDYEOF'
+${hostname} {
+    reverse_proxy 127.0.0.1:8000
+}
+CADDYEOF
+
+systemctl restart caddy
+echo "Hospital MCP is ready at https://${hostname}/mcp"
