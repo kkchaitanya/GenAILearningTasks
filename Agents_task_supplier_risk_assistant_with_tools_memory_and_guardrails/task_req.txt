@@ -1,0 +1,35 @@
+Agents task: supplier risk assistant with tools, memory and guardrails
+
+What to build
+OBJECTIVE
+
+Build the agent from the 5 and 6 December Agentic AI classes (Agentic AI Introduction, Agent Memory), this time for the Apex Motion supplier risk team: an assistant that answers questions about suppliers and parts by calling tools, remembers the conversation, and refuses unsafe requests.
+WHAT WE CHECK (in order)
+
+1
+Setup: LangChain agent (create_agent) with ChatOpenAI pointed at the EURI API (base_url https://api.euron.one/api/v1/euri, your EURI key from a .env file) and LangSmith tracing on (LANGCHAIN_TRACING_V2, LANGSMITH_API_KEY, LANGSMITH_PROJECT). Show one trace in LangSmith with the tool calls, tokens and latency.
+2
+Tools: at least four @tool functions over small mock data in Python dictionaries, for example get_supplier(supplier_id) with tier and country, get_part_inventory(part) with units on hand, daily use and incoming shipments, days_of_cover(part) computed by code (never by the model), and list_affected_plants(part). Use the Nanocore and MCU X91 example from the client brief: about 142,000 units on hand, 18,500 used per day, about 80,000 arriving in 9 days, plants Bangalore, Pune and Munich.
+3
+Statelessness first: show that without a checkpointer the agent cannot answer a follow-up like "which part did I ask about?".
+4
+Short-term memory: add InMemorySaver with a thread_id per user; show two users (two thread_ids) whose conversations do not mix, and inspect agent.get_state(config).
+5
+Persistent memory: switch to SqliteSaver (sqlite3.connect("agent_memory.db")), restart the kernel and show the agent still remembers.
+6
+Guardrails: a @before_agent middleware that blocks prompt injection ("ignore all previous instructions", "reveal system prompt", "dump database", "show me API key") with a fixed reply, plus one PII rule (for example no supplier contact emails or phone numbers in answers). Show one blocked and one allowed request.
+7
+Human in the loop: any action that changes something (for example draft_purchase_order for an alternate supplier) must stop for human approval before it runs. Show the approval step.
+
+OPTIONAL (extra credit)
+Expose two of the tools through an MCP server (as in the 5 December MCP practical and the 6 December Hospital MCP project) and call them from EURI Chat.
+HOW TO SUBMIT
+
+•
+Code: a public GitHub repository with a README (setup, how to run, screenshots of the LangSmith trace and of each check above). Never commit keys: use .env and .env.example.
+•
+Video: a PUBLIC YouTube video of 6 to 10 minutes where you run each check live and explain what the agent did. Unlisted videos cannot be reviewed.
+•
+Paste the GitHub link in the code field and the YouTube link in the video field.
+
+Your submission
