@@ -1,0 +1,10 @@
+langchain-openai
+langchain-community
+langchain-core
+langchain-text-splitters
+faiss-cpu
+pypdf
+cryptography  # pypdf needs it to read AES-encrypted PDFs (e.g. DB_Annual_2023.pdf)
+python-dotenv
+requests  # data_gathering.py downloads the PDFs
+numpy  # verify_euron_switch.py fake embedder
